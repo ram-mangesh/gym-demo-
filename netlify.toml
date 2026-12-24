@@ -1,0 +1,5 @@
+# Netlify can only host static files. This Laravel demo needs PHP to run,
+# so Netlify can only show the files in public/ and cannot run the app.
+[build]
+  command = "echo 'Static publish only: built assets are already in public/build'"
+  publish = "public"
