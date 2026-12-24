@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body { @apply text-gray-700 antialiased dark:text-gray-300; font-family: Satoshi, ui-sans-serif, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    [type='text'], [type='email'], [type='url'], [type='password'], [type='number'], [type='date'], [type='time'], [type='month'],
+    [type='datetime-local'], [type='search'], [type='tel'], select, textarea {
+        @apply w-full rounded-md border-gray-300 bg-white text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400;
+    }
+    [type='checkbox'] { @apply rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700; }
+    .dark { color-scheme: dark; }
+}
+
+@layer components {
+    .card { @apply rounded-lg bg-white shadow dark:bg-gray-800; }
+    .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700; }
+    .btn-dark { @apply bg-gray-600 text-white hover:bg-gray-700; }
+    .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+    .btn-plain { @apply border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600; }
+    .title { @apply text-gray-900 dark:text-white; }
+    .muted { @apply text-gray-500 dark:text-gray-400; }
+
+    .ex-grid { @apply grid gap-3; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .ex-card { @apply flex flex-col items-center gap-1.5 rounded-xl border-2 border-gray-300 bg-white p-3 text-center dark:border-gray-600 dark:bg-gray-800; }
+    button.ex-card, a.ex-card { @apply hover:border-indigo-500; }
+    .ex-card.in { @apply border-green-500; }
+    .ex-card.out { @apply border-red-500; }
+    .ex-pic { @apply block aspect-square w-full overflow-hidden rounded-lg bg-gray-100 p-2 text-gray-800 dark:bg-gray-700 dark:text-gray-100; }
+    .ex-pic > * { @apply h-full w-full object-contain; }
+    .tag-in { @apply rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-800 dark:bg-green-900 dark:text-green-200; }
+    .tag-out { @apply rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-800 dark:bg-red-900 dark:text-red-200; }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+}

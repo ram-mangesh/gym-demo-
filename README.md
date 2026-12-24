@@ -1,39 +1,44 @@
-# Trainzy gym management demo
+# Trainzy gym demo
 
-A complete demo of the gym panel with sample data. Everything works: members, plans, invoices, payments, attendance, classes, staff, messages, exercises and settings. No real payment or email is ever sent.
+A complete demo of the Trainzy gym management web app, made with React only. There is no login, no server and no database. Everything you add or change stays in your own browser.
 
-## Start
-
-You need PHP 8.2 or newer (8.4 is tested) with the extensions `pdo_sqlite`, `gd`, `mbstring` and `dom`. No MySQL, Composer or Node is needed.
+## Start it
 
 ```bash
-git clone https://github.com/ram-mangesh/gym-demo-.git
-cd gym-demo-
-./start-demo.sh
+npm install
+npm run dev
 ```
 
-Open http://127.0.0.1:8020 and click Admin, Staff or Member on the sign-in page.
+`npm run build` writes the finished site to `dist`. `npm test` runs the tests of the rules (money, memberships, attendance, reports).
 
-| Who | Email | Password |
-|---|---|---|
-| Admin | admin@example.com | password123 |
-| Staff | staff@example.com | password123 |
-| Member | member@example.com | password123 |
+## Put it on Netlify
 
-Members see only their profile and account settings on the web.
+`netlify.toml` already holds the settings:
 
-`./start-demo.sh --reset` deletes all changes and loads the sample data again. `PORT=9000 ./start-demo.sh` uses another port.
+| Setting | Value |
+|---|---|
+| Build command | `npm run build` |
+| Publish directory | `dist` |
 
-On Windows, run it in WSL or Git Bash.
+## Use it
 
-## Good to know
+- **View as** at the top changes the role: Admin, Staff, Member, or a role you made under Role Management. The menu follows the permissions of the role.
+- **Reset demo data** in the account menu loads the sample data again.
 
-- This is only a demo. The passwords are public, so never put real gym data in it.
-- Emails are written to `storage/logs/laravel.log` instead of being sent.
-- GitHub only stores this code. To open the demo through a public link, it needs a server that runs PHP.
-- `php artisan test --filter=DemoActionsTest` saves something through every main form.
+## What is inside
 
-## License and credits
+Dashboard, services, exercise library, activity classes and their schedule, staff schedule, membership plans, user memberships, members (plan, classes, body measurements, photos, documents), staff, invoices and payments with PDF files, membership and revenue reports with CSV export, roles and permissions, messages, attendance with a QR scanner, QR codes, and all settings.
 
-- Based on [Trainzy](https://github.com/ritabala/trainzy-gym-management-software), whose README names the MIT License for the open source edition.
-- The exercise drawings in `public/exercise-art` come from [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, built on pose artwork from [Everkinetic](https://github.com/everkinetic/data). Both are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and so are these copies. The paths were taken out of the SVG files into one text file per exercise, with the shapes unchanged.
+## Limits of the demo
+
+- No email, message or payment leaves the browser.
+- The data is only in the browser where it was entered. Another device shows the sample data.
+- Documents can have up to 500 KB, because a browser keeps only about 5 MB.
+- The camera scanner needs HTTPS or localhost. A picture of a QR code can be read as well.
+- Do not enter data of real people.
+
+## Credits
+
+- Design and features follow [Trainzy](https://github.com/ritabala/trainzy-gym-management-software), which its README puts under the MIT licence.
+- Exercise drawings: [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, based on Everkinetic, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: the paths were taken out of the SVG files into one text file per exercise. The shapes are the same.
+- QR scanner: [html5-qrcode](https://github.com/mebjas/html5-qrcode), Apache License 2.0.

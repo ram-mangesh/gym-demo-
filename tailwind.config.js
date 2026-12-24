@@ -1,18 +1,11 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
-import typography from '@tailwindcss/typography';
 import colors from 'tailwindcss/colors';
 
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: [
-        './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
-        './vendor/laravel/jetstream/**/*.blade.php',
-        './storage/framework/views/*.php',
-        './resources/views/**/*.blade.php',
-        "./node_modules/flowbite/**/*.js"
-
-    ],
+    darkMode: 'class',
+    content: ['./index.html', './src/**/*.{js,jsx}'],
 
     theme: {
         fontFamily: {
@@ -314,5 +307,5 @@ export default {
         },
       },
 
-    plugins: [forms, typography, require('flowbite/plugin')],
+    plugins: [forms],
 };
